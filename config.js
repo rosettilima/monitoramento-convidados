@@ -8,7 +8,7 @@ window.CONVITE_CONFIG = {
 
   // Data da festa no formato AAAA-MM-DD (ex.: "2027-01-24").
   // Se ficar vazio, o card de data e a contagem regressiva não aparecem.
-  DATA_FESTA: "",
+  DATA_FESTA: "2027-01-23",
   HORA_FESTA: "18:30",
 
   LOCAL_NOME: "Grelhatta Pizzaria",
