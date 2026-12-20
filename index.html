@@ -196,7 +196,7 @@ tr:last-child td{border-bottom:0}
   async function entrar() {
     try {
       const j = await api("listar");
-      if (!j.ok) { $("#erroLogin").textContent = j.erro === "senha" ? "Senha incorreta 🙈" : j.erro === "sem-senha" ? "A senha do painel ainda não foi criada no Apps Script (propriedade SENHA_PAINEL)." : (j.erro || "Erro"); sessionStorage.removeItem("ananda_senha"); $("#login").hidden = false; $("#app").hidden = true; return; }
+      if (!j.ok) { $("#erroLogin").textContent = j.erro === "senha" ? "Senha incorreta 🙈" : j.erro === "sem-senha" ? "A senha do painel ainda não foi criada no Apps Script (propriedade SENHA_PAINEL)." : j.erro === "bloqueado" ? "Muitas tentativas erradas. Aguarde 10 minutos e tente de novo." : (j.erro || "Erro"); sessionStorage.removeItem("ananda_senha"); $("#login").hidden = false; $("#app").hidden = true; return; }
       sessionStorage.setItem("ananda_senha", senha);
       $("#login").hidden = true; $("#app").hidden = false; $("#avisoTeste").hidden = !modoTeste;
       recebe(j); clearInterval(timer); timer = setInterval(carregar, 30000);
