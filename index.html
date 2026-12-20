@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel de Confirmações · Ananda 4 anos</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#6c2aa6">
+<link rel="icon" href="img/numero4.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--rosa:#ff5fae;--rosa-esc:#e8338f;--rosa-claro:#ffd6ea;--rosa-bg:#fff4fa;--lilas:#9b4dd3;--lilas-esc:#6c2aa6;--lilas-claro:#efe3ff;--tinta:#3d1a4d;--suave:#7a5590;--linha:#f3dcea;--verde:#1f9d74}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--tinta);background:linear-gradient(180deg,#fbeefe 0%,#fff6fb 40%,#fff 100%) fixed;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.h{font-family:"Baloo 2",system-ui,sans-serif}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-box{width:min(100%,400px);background:#fff;border-radius:28px;padding:28px 24px;box-shadow:0 24px 50px -24px rgba(108,42,166,.45);text-align:center}
+.login-box img{width:220px;margin:0 auto 6px}
+.login-box h1{font-size:24px;color:var(--lilas-esc);margin-bottom:4px}
+.login-box p{color:var(--suave);font-size:15px;margin-bottom:18px}
+.campo{width:100%;height:54px;border-radius:16px;border:2.5px solid var(--lilas-claro);padding:0 16px;font-size:17px;outline:none}
+.campo:focus{border-color:var(--lilas)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:14px;font-weight:800;font-size:15px;transition:transform .12s,box-shadow .2s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-pri{background:linear-gradient(135deg,#b06ee8,var(--lilas-esc));color:#fff;box-shadow:0 10px 20px -10px rgba(108,42,166,.8)}
+.btn-sec{background:#fff;border:2px solid var(--lilas-claro);color:var(--lilas-esc)}
+.btn-perigo{color:#c0365f}
+.login-box .btn{width:100%;margin-top:12px;min-height:54px;font-size:17px}
+.erro{color:#c0365f;font-weight:800;margin-top:10px;min-height:1.3em}
+
+/* app */
+#app{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.topo img{height:56px}
+.topo .tt{flex:1;min-width:200px}
+.topo h1{font-size:24px;line-height:1.1;color:var(--lilas-esc)}
+.topo small{color:var(--suave);font-weight:700}
+.ao-vivo{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--verde)}
+.ao-vivo i{width:8px;height:8px;border-radius:50%;background:var(--verde);animation:pul 1.6s infinite}
+@keyframes pul{0%,100%{opacity:1}50%{opacity:.25}}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:22px;padding:16px 16px 14px;box-shadow:0 14px 30px -22px rgba(108,42,166,.6);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-18px;top:-18px;width:80px;height:80px;border-radius:50%;background:var(--c);opacity:.14}
+.stat span{font-size:13px;font-weight:800;color:var(--suave);text-transform:uppercase;letter-spacing:.06em}
+.stat b{display:block;font-family:"Baloo 2";font-size:40px;line-height:1.05;color:var(--c)}
+.stat em{font-style:normal;font-size:22px;position:absolute;right:14px;top:12px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 30px -24px rgba(108,42,166,.6);margin-bottom:16px;position:sticky;top:8px;z-index:5}
+.busca{flex:1 1 220px;height:46px;border-radius:14px;border:2px solid var(--linha);padding:0 14px 0 40px;font-size:16px;outline:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%239b4dd3' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l3.5 3.5'/%3E%3C/svg%3E") 13px center no-repeat}
+.busca:focus{border-color:var(--lilas)}
+.seg{display:flex;background:var(--rosa-bg);border-radius:14px;padding:4px}
+.seg button{padding:8px 14px;border-radius:10px;font-weight:800;font-size:14px;color:var(--suave)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--lilas-esc);box-shadow:0 4px 10px -6px rgba(108,42,166,.6)}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.familia{background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 30px -24px rgba(108,42,166,.6);border:2px solid transparent;animation:ent .3s ease}
+.familia.nova{border-color:var(--rosa);box-shadow:0 0 0 4px rgba(255,95,174,.15)}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fam-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+.fam-topo h3{font-family:"Baloo 2";font-size:19px;line-height:1.15;color:var(--lilas-esc)}
+.fam-topo small{display:block;color:var(--suave);font-weight:700;font-size:13px}
+.selo-novo{background:var(--rosa);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.pessoas{list-style:none;display:grid;gap:6px}
+.pessoas li{display:flex;align-items:center;gap:8px;background:var(--rosa-bg);border-radius:12px;padding:8px 10px;font-weight:700}
+.pessoas li .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tag.c{background:#ffe1f0;color:var(--rosa-esc)}
+.tag.a{background:var(--lilas-claro);color:var(--lilas-esc)}
+.x{width:30px;height:30px;border-radius:50%;color:#c0365f;font-size:18px;line-height:1;opacity:.55}
+.x:hover{opacity:1;background:#fff}
+.recado{margin-top:10px;background:#fffbe8;border-radius:12px;padding:10px 12px;font-size:14px;color:#6b5a1e}
+.recado::before{content:"💌 "}
+.fam-rodape{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--suave);font-weight:700}
+
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(108,42,166,.6)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linha);font-size:15px}
+th{background:var(--rosa-bg);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
+td.n{font-weight:800;color:var(--suave);width:44px}
+tr:last-child td{border-bottom:0}
+.tabela-wrap{overflow-x:auto;border-radius:20px}
+
+.vazio{text-align:center;padding:50px 20px;color:var(--suave)}
+.vazio img{width:150px;margin:0 auto 10px;opacity:.95}
+.vazio b{display:block;font-family:"Baloo 2";font-size:22px;color:var(--lilas-esc)}
+.aviso-teste{background:#fff3cd;color:#7a5b00;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--lilas-esc);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:50}
+.toast.on{transform:translate(-50%,0)}
+.carregando{opacity:.55;pointer-events:none}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="login-box" id="formLogin" autocomplete="off">
+    <img src="img/titulo.webp" alt="Casa Mágica da Ananda">
+    <h1 class="h">Painel de confirmações</h1>
+    <p>Acesso exclusivo da família. Digite a senha para ver quem confirmou presença.</p>
+    <input class="campo" id="senha" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password">
+    <button class="btn btn-pri" type="submit">🔓 Entrar</button>
+    <p class="erro" id="erroLogin" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <div class="topo">
+    <img src="img/numero4.webp" alt="">
+    <div class="tt">
+      <h1 class="h">Confirmações · Ananda 4 anos</h1>
+      <small><span class="ao-vivo"><i></i>atualiza sozinho</span> · <span id="atualizado">—</span></small>
+    </div>
+    <div class="acoes">
+      <button class="btn btn-sec" id="btnAtualizar">🔄 Atualizar</button>
+      <button class="btn btn-sec" id="btnCopiar">💬 Copiar lista</button>
+      <button class="btn btn-pri" id="btnCsv">⬇️ Baixar planilha</button>
+      <button class="btn btn-sec" id="btnSair" title="Sair">Sair</button>
+    </div>
+  </div>
+
+  <p class="aviso-teste" id="avisoTeste" hidden>⚠️ Modo de teste: mostrando só as confirmações feitas neste navegador. Configure o API_URL no config.js para ver as confirmações reais.</p>
+
+  <div class="stats">
+    <div class="stat" style="--c:#6c2aa6"><em>🎉</em><span>Total de pessoas</span><b id="tPessoas">0</b></div>
+    <div class="stat" style="--c:#e8338f"><em>🧒</em><span>Crianças</span><b id="tCriancas">0</b></div>
+    <div class="stat" style="--c:#9b4dd3"><em>🧑</em><span>Adultos</span><b id="tAdultos">0</b></div>
+    <div class="stat" style="--c:#1f9d74"><em>💌</em><span>Confirmações</span><b id="tFamilias">0</b></div>
+  </div>
+
+  <div class="barra">
+    <input class="busca" id="busca" type="search" placeholder="Buscar nome..." aria-label="Buscar nome">
+    <div class="seg" id="filtro" role="group" aria-label="Filtrar">
+      <button aria-pressed="true" data-f="">Todos</button>
+      <button aria-pressed="false" data-f="Criança">Crianças</button>
+      <button aria-pressed="false" data-f="Adulto">Adultos</button>
+    </div>
+    <div class="seg" id="visao" role="group" aria-label="Visualização">
+      <button aria-pressed="true" data-v="familias">Por família</button>
+      <button aria-pressed="false" data-v="lista">Lista</button>
+    </div>
+  </div>
+
+  <div id="conteudo"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const C = window.CONVITE_CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const modoTeste = !C.API_URL;
+  const KEY_TESTE = "ananda_rsvp_teste";
+  const VISTOS = "ananda_painel_vistos";
+  let senha = sessionStorage.getItem("ananda_senha") || "";
+  let dados = { linhas: [] }, filtro = "", visao = "familias", busca = "", timer;
+  const vistos = new Set(JSON.parse(localStorage.getItem(VISTOS) || "[]"));
+  let primeiraCarga = true;
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2400); }
+  const dataBR = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+
+  async function api(acao, extra = {}) {
+    if (modoTeste) {
+      if (senha !== C.SENHA_TESTE) return { ok: false, erro: "senha" };
+      let arr = JSON.parse(localStorage.getItem(KEY_TESTE) || "[]");
+      if (acao === "remover") {
+        arr = arr.filter((r, i) => extra.linha ? !(i + 2 === extra.linha && r.nome === extra.nome) : r.grupo !== extra.grupo);
+        localStorage.setItem(KEY_TESTE, JSON.stringify(arr)); return { ok: true };
+      }
+      const linhas = arr.map((r, i) => ({ ...r, linha: i + 2 }));
+      return { ok: true, linhas };
+    }
+    const r = await fetch(C.API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ acao, senha, ...extra }) });
+    const txt = await r.text();
+    if (txt.trim().startsWith("<")) throw new Error("O Apps Script não está publicado para 'Qualquer pessoa'.");
+    return JSON.parse(txt);
+  }
+
+  /* ---------- login ---------- */
+  $("#formLogin").addEventListener("submit", async e => {
+    e.preventDefault();
+    senha = $("#senha").value; $("#erroLogin").textContent = "";
+    await entrar();
+  });
+  async function entrar() {
+    try {
+      const j = await api("listar");
+      if (!j.ok) { $("#erroLogin").textContent = j.erro === "senha" ? "Senha incorreta 🙈" : j.erro === "sem-senha" ? "A senha do painel ainda não foi criada no Apps Script (propriedade SENHA_PAINEL)." : (j.erro || "Erro"); sessionStorage.removeItem("ananda_senha"); $("#login").hidden = false; $("#app").hidden = true; return; }
+      sessionStorage.setItem("ananda_senha", senha);
+      $("#login").hidden = true; $("#app").hidden = false; $("#avisoTeste").hidden = !modoTeste;
+      recebe(j); clearInterval(timer); timer = setInterval(carregar, 30000);
+    } catch (err) { $("#erroLogin").textContent = "Não foi possível conectar. " + (err.message || ""); }
+  }
+  $("#btnSair").addEventListener("click", () => { sessionStorage.removeItem("ananda_senha"); senha = ""; clearInterval(timer); $("#app").hidden = true; $("#login").hidden = false; $("#senha").value = ""; });
+
+  async function carregar(avisar) {
+    $("#conteudo").classList.add("carregando");
+    try {
+      const j = await api("listar");
+      if (!j.ok) { if (j.erro === "senha") $("#btnSair").click(); return; }
+      recebe(j); if (avisar) toast("Atualizado ✨");
+    } catch (e) { toast("Sem conexão no momento"); }
+    finally { $("#conteudo").classList.remove("carregando"); }
+  }
+  function recebe(j) {
+    dados = j;
+    $("#atualizado").textContent = "atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    desenha();
+    if (primeiraCarga) { primeiraCarga = false; }
+  }
+
+  /* ---------- filtros ---------- */
+  $("#busca").addEventListener("input", e => { busca = e.target.value.trim().toLowerCase(); desenha(); });
+  $("#filtro").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtro = b.dataset.f; $("#filtro").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); desenha(); });
+  $("#visao").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; visao = b.dataset.v; $("#visao").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); desenha(); });
+  $("#btnAtualizar").addEventListener("click", () => carregar(true));
+
+  const semAcento = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function filtradas() {
+    const b = semAcento(busca);
+    return (dados.linhas || []).filter(r => (!filtro || r.tipo === filtro) && (!b || semAcento(r.nome).includes(b)));
+  }
+  function grupos(linhas) {
+    const m = new Map();
+    linhas.forEach(r => { if (!m.has(r.grupo)) m.set(r.grupo, { grupo: r.grupo, quando: r.quando, recado: r.recado, pessoas: [] }); m.get(r.grupo).pessoas.push(r); });
+    return [...m.values()].sort((a, b) => String(b.quando).localeCompare(String(a.quando)));
+  }
+
+  function desenha() {
+    const todas = dados.linhas || [];
+    $("#tPessoas").textContent = todas.length;
+    $("#tCriancas").textContent = todas.filter(r => r.tipo === "Criança").length;
+    $("#tAdultos").textContent = todas.filter(r => r.tipo === "Adulto").length;
+    $("#tFamilias").textContent = new Set(todas.map(r => r.grupo)).size;
+
+    const linhas = filtradas(), out = $("#conteudo");
+    if (!todas.length) { out.innerHTML = `<div class="vazio"><img src="img/menina.webp" alt=""><b>Ainda ninguém confirmou</b>Assim que alguém confirmar no convite, o nome aparece aqui automaticamente.</div>`; return; }
+    if (!linhas.length) { out.innerHTML = `<div class="vazio"><b>Nenhum nome encontrado</b>Tente outra busca ou filtro.</div>`; return; }
+
+    if (visao === "lista") {
+      const ord = [...linhas].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+      out.innerHTML = `<div class="tabela-wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Tipo</th><th>Confirmou em</th><th></th></tr></thead><tbody>${
+        ord.map((r, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(r.nome)}</b></td><td><span class="tag ${r.tipo === "Criança" ? "c" : "a"}">${r.tipo === "Criança" ? "🧒 Criança" : "🧑 Adulto"}</span></td><td>${esc(dataBR(r.quando))}</td><td><button class="x" data-linha="${r.linha}" data-nome="${esc(r.nome)}" title="Remover ${esc(r.nome)}">×</button></td></tr>`).join("")
+      }</tbody></table></div>`;
+    } else {
+      out.innerHTML = `<div class="grade">${grupos(linhas).map(g => {
+        const novo = !vistos.has(g.grupo);
+        const c = g.pessoas.filter(p => p.tipo === "Criança").length, a = g.pessoas.length - c;
+        return `<article class="familia ${novo ? "nova" : ""}">
+          <div class="fam-topo"><div><h3>${esc(g.pessoas[0].nome)}${g.pessoas.length > 1 ? ` <span style="font-weight:600;color:var(--suave)">+${g.pessoas.length - 1}</span>` : ""}${novo ? '<span class="selo-novo">novo</span>' : ""}</h3><small>Confirmou em ${esc(dataBR(g.quando))}</small></div></div>
+          <ul class="pessoas">${g.pessoas.map(p => `<li><span class="nm">${esc(p.nome)}</span><span class="tag ${p.tipo === "Criança" ? "c" : "a"}">${p.tipo === "Criança" ? "🧒 Criança" : "🧑 Adulto"}</span><button class="x" data-linha="${p.linha}" data-nome="${esc(p.nome)}" title="Remover ${esc(p.nome)}">×</button></li>`).join("")}</ul>
+          ${g.recado ? `<div class="recado">${esc(g.recado)}</div>` : ""}
+          <div class="fam-rodape"><span>${c} criança(s) · ${a} adulto(s)</span><button class="btn btn-perigo" data-grupo="${esc(g.grupo)}" style="min-height:34px;padding:4px 8px">Remover tudo</button></div>
+        </article>`;
+      }).join("")}</div>`;
+      // marca como vistos depois de mostrar o destaque
+      setTimeout(() => { todas.forEach(r => vistos.add(r.grupo)); localStorage.setItem(VISTOS, JSON.stringify([...vistos])); }, 1500);
+    }
+  }
+
+  /* ---------- remover ---------- */
+  $("#conteudo").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-linha],button[data-grupo]"); if (!b) return;
+    const porGrupo = !!b.dataset.grupo;
+    const pergunta = porGrupo ? "Remover esta confirmação inteira (todas as pessoas dela)?" : `Remover "${b.dataset.nome}" da lista?`;
+    if (!confirm(pergunta)) return;
+    try {
+      const j = await api("remover", porGrupo ? { grupo: b.dataset.grupo } : { linha: Number(b.dataset.linha), nome: b.dataset.nome });
+      if (!j.ok) throw new Error(j.erro);
+      toast("Removido ✔"); carregar();
+    } catch (err) { toast("Não foi possível remover"); }
+  });
+
+  /* ---------- exportar ---------- */
+  $("#btnCsv").addEventListener("click", () => {
+    const linhas = [...(dados.linhas || [])].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+    const cel = v => { let s = String(v ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+    const csv = ["Nome;Tipo;Confirmou em;Recado"].concat(linhas.map(r => [r.nome, r.tipo, dataBR(r.quando), r.recado].map(cel).join(";"))).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "confirmacoes-ananda-4-anos.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $("#btnCopiar").addEventListener("click", async () => {
+    const t = dados.linhas || [];
+    const cs = t.filter(r => r.tipo === "Criança").map(r => r.nome).sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const as = t.filter(r => r.tipo === "Adulto").map(r => r.nome).sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const txt = `🎉 *Confirmados · Ananda 4 anos*\nTotal: ${t.length} (${cs.length} crianças, ${as.length} adultos)\n\n🧒 *Crianças*\n${cs.map((n, i) => `${i + 1}. ${n}`).join("\n") || "—"}\n\n🧑 *Adultos*\n${as.map((n, i) => `${i + 1}. ${n}`).join("\n") || "—"}`;
+    try { await navigator.clipboard.writeText(txt); toast("Lista copiada! Cole no WhatsApp 💬"); }
+    catch { prompt("Copie a lista:", txt); }
+  });
+
+  if (senha) entrar();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#app").hidden) carregar(); });
+})();
+</script>
+</body>
+</html>
